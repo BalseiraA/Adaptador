@@ -1,6 +1,8 @@
 package com.example.adaptador
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -23,16 +25,23 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.rvwNews.layoutManager = LinearLayoutManager(this)
-        binding.rvwNews.adapter = NoticiaAdapter(getNews())
+
+        binding.rvwNews.adapter = NoticiaAdapter(getNews(),
+            onNoticiaClicked = { noticia -> Toast.makeText(this,
+                "Has dado clic en: ${noticia.title}", Toast.LENGTH_SHORT).show()
+        })
     }
 
+    @SuppressLint("SuspiciousIndentation")
     private fun getNews(): List<Noticia> {
-        val noticias = listOf(Noticia("Titulo 1", "Descripcion 1"),
-            Noticia("Titulo 2", "Descripcion 2"),
-            Noticia("Titulo 3", "Descripcion 3"),
-            Noticia("Titulo 4", "Descripcion 4"),
-            Noticia("Titulo 5", "Descripcion 5"))
+        val noticias = mutableListOf<Noticia>()
 
-            return noticias
+        for (i in 1..50) {
+            noticias.add(
+                Noticia("Título $i", "Descripción $i")
+            )
+        }
+
+        return noticias
     }
 }
